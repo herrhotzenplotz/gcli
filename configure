@@ -121,13 +121,12 @@ compiler_target() {
 			$xlc_as --version 2>&1 | grep target | sed "s|.*\`\([^']*\)'.*|\1|"
 			;;
 		sunstudio)
-			# Only tested on Solaris 10 ... if this messes up on Linux or SunOS
-			# i86pc feel free to send a patch...
-			if $cc -V 2>&1 | grep SunOS_sparc > /dev/null; then
-				echo "sparc64-unknown-solaris"
-			else
-				echo "unknown-unknown-unknown"
-			fi
+			# Only tested on Solaris SPARC and Linux x86, if this messes up,
+			# send a patch please.
+			target=$($cc -V 2>&1 | cut -d : -f2- | xargs | cut -d ' ' -f6)
+			os=${target%%_*}
+			isa=${target##*_}
+			echo "${isa}-unknown-${os}"
 			;;
 		kefir)
 			(

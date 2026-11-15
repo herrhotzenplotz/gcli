@@ -532,6 +532,14 @@ if [ ${ENABLE_MAINTAINER} -eq 1 ]; then
 fi
 
 :
+: Disable test suite entirely if we are in a cross-setup
+:
+if ! [ "${HOST}" = "${BUILD}" ]; then
+	ENABLE_TESTS=0
+	l_printf 'configure: tests are disabled due to cross-compilation setup\n'
+fi
+
+:
 : Dependencies and checks for the test suite
 :
 if check_if_needed "${ENABLE_TESTS}"; then

@@ -7,7 +7,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="utf-8" />
 		<title>Herrhotzenplotz | ${sblg-titletext}</title>
-		<link rel="stylesheet" href="/news.css" />
+		<link rel="stylesheet" href="news.css" />
 	</head>
 	<body>
 		<header>

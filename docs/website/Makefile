@@ -46,6 +46,6 @@ installwww: all
 	mkdir -p $(WWWDIR)
 	install -d -o www -g www $(WWWDIR)/news
 	install -m 0444 -o www -g www index.html *.css $(WWWDIR)
-	install -m 0444 -o www -g www $(PAGES:.md=.html) $(WWWDIR)/news
+	install -m 0444 -o www -g www $(PAGES:.md=.html) news/news.css $(WWWDIR)/news
 	install -m 0444 -o www -g www screenshot.png $(WWWDIR)
 	$(MAKE) -C tutorial WWWDIR=$(WWWDIR)/tutorial installwww

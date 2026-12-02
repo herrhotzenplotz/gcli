@@ -1,3 +1,7 @@
+---
+title: First steps
+---
+
 # First steps
 
 ## Listing issues

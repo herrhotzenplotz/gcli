@@ -1,3 +1,7 @@
+---
+title: How to find documentation
+---
+
 # How to find documentation
 
 When using gcli one may not always remember all the options and flags

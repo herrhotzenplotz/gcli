@@ -1,3 +1,7 @@
+---
+title: Creating a pull request
+---
+
 # Creating a pull request
 
 Creating a pull request with gcli is usually as simple as running

@@ -1,3 +1,7 @@
+---
+title: Setting up gcli for use with an account
+---
+
 # Setting up gcli for use with an account
 
 Creating issues on GitHub requires an account which we need to

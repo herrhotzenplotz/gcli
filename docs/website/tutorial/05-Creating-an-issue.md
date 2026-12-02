@@ -1,3 +1,7 @@
+---
+title: Creating an issue
+---
+
 # Creating an issue
 
 **Note**: This assumes you have [configured gcli with an account](./04-Account-Setup.html) for GitHub already.

@@ -1,3 +1,7 @@
+---
+title: Other forges and bugtrackers
+---
+
 # Other forges and bugtrackers
 
 gcli is capable of not only interacting with Github. It also currently supports:

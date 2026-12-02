@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<!-- Taken and adapted to my needs from the Retro Theme provided by https://kristaps.bsd.lv/sblg/ -->
+
+<html lang="en">
+	<head>
+		<title>GClI Tutorial</title>
+
+		<meta name="application-name" content="gcli" />
+		<meta name="author" content="Nico Sonack and Contributors" />
+		<meta name="description" content="A tool that lets you interact with Git forges such as GitLab, Gitea and GitHub with a consistent command line interface." />
+		<meta name="keywords" content="git,forge,tool,shell,cli,unix,linux,bsd,github,gitlab,gitea,codeberg,forgejo,terminal,issues,pr,merge request,tickets,automation" />
+		<meta name="robots" content="index,follow" />
+
+		<link rel="stylesheet" href="index.css" />
+	</head>
+
+	<body>
+
+		<header>
+			<h1>GCLI - A Tutorial</h1>
+			<p>
+				This is a tutorial for gcli.
+				<br/>
+				It gives you an introduction and hints on how to efficiently use it.
+				<br/>
+				It's nowhere near complete and that is also not the goal.
+				<br/>
+				The definite source of documentation are the manual pages.
+			</p>
+		</header>
+		<main>
+			<div>
+				<h3>Table of contents</h3>
+				<nav data-sblg-nav="1" data-sblg-navcontent="1">
+					<a href="${sblg-base}.html">${sblg-title}</a>
+					<p>${sblg-aside}</p>
+				</nav>
+			</div>
+		</main>
+		<footer>
+			<span>
+				Thanks to Kristaps for making and maintaining <a href="https://kristaps.bsd.lv/sblg">sblg</a>.
+				This website is powered by sblg, lowdown, make and a bit of shell scripting.
+			</span>
+		</footer>
+	</body>
+</html>

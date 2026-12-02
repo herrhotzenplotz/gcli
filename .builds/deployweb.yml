@@ -1,0 +1,14 @@
+image: alpine/edge
+submitter:
+  git.sr.ht:
+    enabled: true
+    allow-refs:
+      - refs/heads/trunk
+
+secrets:
+  - 40a0fc4c-47ef-4c7d-aad5-358650213aaa # gcli deploy key
+
+tasks:
+  - "Deploy Website": |
+      echo 'StrictHostKeyChecking accept-new' >> .ssh/config
+      ssh -i ~/.ssh/40a0fc4c-47ef-4c7d-aad5-358650213aaa deployer@gallium.herrhotzenplotz.de

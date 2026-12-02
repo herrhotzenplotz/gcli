@@ -1,3 +1,7 @@
+---
+title: Installing GCLI
+---
+
 # Installing GCLI
 
 ## Through package manager

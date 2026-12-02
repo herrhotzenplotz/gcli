@@ -1,3 +1,7 @@
+---
+title: Commenting
+---
+
 # Commenting
 
 Discussions on GitHub and the like are done through comments. You can

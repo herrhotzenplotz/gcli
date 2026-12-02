@@ -1,0 +1,48 @@
+/*
+ * Taken and adapted to my needs from the Retro Theme provided by
+ * https://kristaps.bsd.lv/sblg/
+ */
+html, body				{ margin: 0; }
+body					{ font-family: monospace;
+					  font-size: 10pt;
+					  color: #111;
+					  background-color: #fff;
+					  line-height: 1.4em; }
+body > header,
+body > footer,
+body > nav,
+body > section				{ width: 50rem;
+					  max-width: 96%;
+					  margin: 0 auto; }
+body > header				{ padding: 1rem 0;
+					  color: #111; }
+.tags					{ padding-top: 1rem;
+					  color: #888; }
+.tags .sblg-tag				{ color: #888; }
+.tags .sblg-tag + .sblg-tag:before	{ content: ', '; }
+.prevnext > a				{ display: none; }
+.sblg-next-has > a,
+.sblg-prev-has > a			{ display: inline-block; }
+footer					{ padding: 1rem 0; }
+a					{ color: #0062cc; }
+h1					{ font-size: 14pt;
+					  font-weight: 600;
+                                          padding-top: 1rem; }
+h2					{ font-size: 12pt;
+					  font-weight: 600;
+                                          font-style: oblique;
+                                          padding-top: 1rem; }
+h1 a					{ color: inherit; }
+body > section				{ padding: 1rem 0;
+					  color: #888; }
+section > p q				{ display: inline-block;
+					  margin-bottom: 1em; }
+img                                     { display: block;
+                                          margin: auto;
+                                          max-width: 100%;
+                                          width: 50rem; }
+section > p span,
+section > p time,
+article					{ color: #111; }
+article > header			{ display: none; }
+footer					{ color: #aaa; }

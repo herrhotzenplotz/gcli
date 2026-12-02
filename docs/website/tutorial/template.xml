@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<!-- Taken and adapted to my needs from the Retro Theme provided by https://kristaps.bsd.lv/sblg/ -->
+
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta charset="utf-8" />
+		<title>Herrhotzenplotz | ${sblg-titletext}</title>
+		<link rel="stylesheet" href="tutorial.css" />
+		<link rel="alternate" href="/atom.xml" type="application/atom+xml" title="Atom Feed" />
+	</head>
+	<body>
+		<header>
+			<h1><a href="index.html">GCLI - A Tutorial</a></h1>
+			<nav class="sblg-nav">
+				<span class="prevnext ${sblg-prev-has}">
+					<a href="${sblg-prev-base}.html">&lt;- previous</a>
+				</span>
+				<span class="prevnext ${sblg-next-has}">
+					<a href="${sblg-next-base}.html">next -&gt;</a>
+				</span>
+			</nav>
+		</header>
+		<section>
+			<article data-sblg-article="1" data-sblg-permlink="0"></article>
+		</section>
+		<nav>
+			<span class="prevnext ${sblg-prev-has}">
+				<a href="${sblg-prev-base}.html">&lt;- previous</a>
+			</span>
+			<span class="prevnext ${sblg-next-has}">
+				<a href="${sblg-next-base}.html">next -&gt;</a>
+			</span>
+		</nav>
+		<footer>
+			<span>
+				Thanks to Kristaps for making and maintaining <a href="https://kristaps.bsd.lv/sblg">sblg</a>.
+				This website is powered by sblg, lowdown, make and a bit of shell scripting.
+			</span>
+		</footer>
+	</body>
+</html>

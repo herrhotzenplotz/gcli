@@ -4,6 +4,8 @@ submitter:
     enabled: true
     allow-refs:
       - refs/heads/trunk
+  hub.sr.ht:
+    enabled: false
 
 secrets:
   - 40a0fc4c-47ef-4c7d-aad5-358650213aaa # gcli deploy key

@@ -19,6 +19,7 @@ body > header					{ padding: 1rem 0;
 body > header p					{ opacity: 0.8;
 						  color: #222;
 						  margin: 0; }
+img                                             { max-width: 100%; }
 h1						{ font-size: 14pt;
 						  font-weight: 700; }
 h1 a						{ color: inherit; }

@@ -10,22 +10,20 @@ body						{ font-family: monospace;
 						  line-height: 1.4em; }
 body > header,
 body > footer,
-body > main             			{ width: 50rem;
+body > section,
+body > nav                                      { width: 50rem;
 						  max-width: 96%;
 						  margin: 0 auto; }
-body > main > div                               { padding: 0 0 2rem 0; }
 body > header					{ padding: 1rem 0;
 						  color: #111; }
-body > header p					{ opacity: 0.8;
+body > header > span                            { opacity: 0.8;
 						  color: #222;
 						  margin: 0; }
 h1						{ font-size: 14pt;
 						  font-weight: 700; }
 h1 a						{ color: inherit; }
-nav[data-sblg-nav]				{ padding: 0 0 2rem 0; }
-/* nav[data-sblg-nav] li + li			{ padding-top: 2rem; } */
-nav[data-sblg-nav] ul				{ list-style-type: none;
-					  	  padding: 0; }
+nav[data-sblg-nav] ul				{ list-style-type: decimal; }
+nav[data-sblg-nav] li                           { margin: 1.4rem 0; }
 a						{ color: #0062cc; }
 footer						{ padding: 1rem 0;
 						  color: #aaa; }

@@ -306,9 +306,6 @@ gcli_render_markdown(char const *input, int indent, int maxlinelen, FILE *stream
 
 	input_size = strlen(input);
 
-	if (setlocale(LC_CTYPE, "en_US.UTF-8") == NULL)
-		err(1, "setlocale");
-
 	opts.feat |= LOWDOWN_FENCED|LOWDOWN_TASKLIST|LOWDOWN_TABLES;
 	if (!gcli_config_have_colours(g_clictx))
 		opts.oflags |= (LOWDOWN_TERM_NOANSI|LOWDOWN_TERM_NOCOLOUR);

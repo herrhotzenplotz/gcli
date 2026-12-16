@@ -307,7 +307,7 @@ gcli_render_markdown(char const *input, int indent, int maxlinelen, FILE *stream
 	input_size = strlen(input);
 
 	if (setlocale(LC_CTYPE, "en_US.UTF-8") == NULL)
-		err(1, NULL);
+		err(1, "setlocale");
 
 	opts.feat |= LOWDOWN_FENCED|LOWDOWN_TASKLIST|LOWDOWN_TABLES;
 	if (!gcli_config_have_colours(g_clictx))
@@ -329,19 +329,19 @@ gcli_render_markdown(char const *input, int indent, int maxlinelen, FILE *stream
 #endif
 
 	if ((doc = lowdown_doc_new(&opts)) == NULL)
-		err(1, NULL);
+		err(1, "lowdown_doc_new");
 
 	if ((n = lowdown_doc_parse(doc, NULL, input, input_size, NULL)) == NULL)
-		err(1, NULL);
+		err(1, "lowdown_doc_parse");
 
 	if ((out = lowdown_buf_new(256)) == NULL)
-		err(1, NULL);
+		err(1, "lowdown_buf_new");
 
 	if ((rndr = lowdown_term_new(&opts)) == NULL)
-		err(1, NULL);
+		err(1, "lowdown_term_new");
 
 	if (!lowdown_term_rndr(out, rndr, n))
-		err(1, NULL);
+		err(1, "lowdown_term_rndr");
 
 	fwrite(out->data, 1, out->size, stream);
 

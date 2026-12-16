@@ -6,6 +6,12 @@ This changelog does not follow semantic versioning.
 
 ### Fixed
 
+- A bug causing markdown rendering to fail when the `en_US.UTF-8`
+  locale was unavailable has been fixed.
+
+- A bug causing timestamp formatting to fail when the `en_US.UTF-8`
+  locale was unavailable has been fixed.
+
 ### Added
 
 - A new `start` action was added to the `pipelines` subcommand that

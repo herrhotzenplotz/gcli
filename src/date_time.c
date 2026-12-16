@@ -37,6 +37,8 @@
 #include <string.h>
 #include <time.h>
 
+enum { buffer_size = 128 };
+
 int
 gcli_normalize_date(struct gcli_ctx *ctx, int fmt, char const *const input,
                     char *output, size_t const output_size)
@@ -154,7 +156,7 @@ gcli_parse_date(struct gcli_ctx *ctx, char const *const input,
 int
 gcli_format_as_localtime(struct gcli_ctx *ctx, time_t timestamp, char **out)
 {
-	char tmp[sizeof "YYYY-MMM-DD HH:MM:SS"] = {0};
+	char tmp[buffer_size] = {0};
 	struct tm tm_buf = {0};
 	size_t rc = 0;
 
@@ -167,7 +169,7 @@ gcli_format_as_localtime(struct gcli_ctx *ctx, time_t timestamp, char **out)
 	rc = strftime(tmp, sizeof tmp, "%Y-%b-%d %H:%M:%S",
 	              localtime_r(&timestamp, &tm_buf));
 
-	if (rc + 1 != sizeof tmp)
+	if (rc == 0)
 		return gcli_error(ctx, "error formatting time stamp");
 
 	*out = strdup(tmp);
@@ -178,7 +180,7 @@ gcli_format_as_localtime(struct gcli_ctx *ctx, time_t timestamp, char **out)
 int
 gcli_format_iso8601_date_time(struct gcli_ctx *ctx, time_t timestamp, char **out)
 {
-	char tmp[sizeof "YYYY-MM-DDTHH:MM:SSZ"] = {0};
+	char tmp[buffer_size] = {0};
 	struct tm tm_buf = {0};
 	size_t rc = 0;
 
@@ -191,7 +193,7 @@ gcli_format_iso8601_date_time(struct gcli_ctx *ctx, time_t timestamp, char **out
 	rc = strftime(tmp, sizeof tmp, "%Y-%m-%dT%H:%M:%SZ",
 	              gmtime_r(&timestamp, &tm_buf));
 
-	if (rc + 1 != sizeof tmp)
+	if (rc == 0)
 		return gcli_error(ctx, "error formatting time stamp");
 
 	*out = strdup(tmp);
@@ -202,14 +204,14 @@ gcli_format_iso8601_date_time(struct gcli_ctx *ctx, time_t timestamp, char **out
 int
 gcli_format_date(struct gcli_ctx *ctx, time_t const input, char **const out)
 {
-	char tmp[sizeof "YYYY-MM-DD"] = {0};
+	char tmp[buffer_size] = {0};
 	struct tm tm_buf = {0};
 	size_t rc = 0;
 
 	rc = strftime(tmp, sizeof tmp, "%Y-%m-%d",
 	              localtime_r(&input, &tm_buf));
 
-	if (rc + 1 != sizeof tmp)
+	if (rc == 0)
 		return gcli_error(ctx, "error formatting time stamp");
 
 	*out = strdup(tmp);

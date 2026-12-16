@@ -2,7 +2,7 @@
 
 This changelog does not follow semantic versioning.
 
-## UNRELEASED
+## 2.14.1 (16-Dec-2026)
 
 ### Fixed
 

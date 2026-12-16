@@ -2,6 +2,16 @@
 
 This changelog does not follow semantic versioning.
 
+## UNRELEASED
+
+### Fixed
+
+- A bug causing markdown rendering to fail when the `en_US.UTF-8`
+  locale was unavailable has been fixed.
+
+- A bug causing timestamp formatting to fail when the `en_US.UTF-8`
+  locale was unavailable has been fixed.
+
 ## 2.14.0 (01-Nov-2026)
 
 ### Fixed

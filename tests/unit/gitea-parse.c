@@ -30,13 +30,16 @@
 #include <string.h>
 
 #include <gcli/gcli.h>
+
 #include <gcli/ctx.h>
+#include <gcli/repos.h>
 #include <gcli/status.h>
 
 #include <pdjson.h>
 
 #include "unit.h"
 
+#include <templates/gitea/repos.h>
 #include <templates/gitea/status.h>
 
 static gcli_forge_type
@@ -93,7 +96,36 @@ DEFINE_TESTCASE(gitea_simple_notification)
 	gcli_destroy(&ctx);
 }
 
+DEFINE_TESTCASE(simple_gitea_repo)
+{
+	struct gcli_repo repo = {0};
+	FILE *f;
+	struct json_stream stream;
+	struct gcli_ctx *ctx;
+
+	ctx = test_context(UNIT_CTX_VAR);
+
+	REQUIRE((f = open_sample(UNIT_CTX_VAR, "gitea_simple_repo.json")) != NULL);
+	json_open_stream(&stream, f);
+
+	REQUIRE(parse_gitea_repo(ctx, &stream, &repo) == 0);
+
+	CHECK(repo.id == 45938);
+	CHECK_STREQ(repo.full_name, "schilytools/schilytools");
+	CHECK_STREQ(repo.name, "schilytools");
+	CHECK_STREQ(repo.owner, "schilytools");
+	CHECK_EQ(repo.created_at, 1653402056);
+	CHECK_EQ(repo.updated_at, 1797691539);
+	CHECK_STREQ(repo.visibility, "public");
+	CHECK(repo.is_fork == false);
+
+	json_close(&stream);
+	gcli_repo_free(&repo);
+	gcli_destroy(&ctx);
+}
+
 TESTSUITE
 {
 	TESTCASE(gitea_simple_notification);
+	TESTCASE(simple_gitea_repo);
 }

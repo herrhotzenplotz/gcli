@@ -7,6 +7,7 @@ object of struct gcli_repo with
 	 "name"       => name as string,
 	 "owner"      => owner as user,
 	 "created_at" => created_at as iso8601_time,
+	 "updated_at" => updated_at as iso8601_time,
 	 "private"    => visibility as gitea_visibility,
 	 "fork"       => is_fork as bool);
 

@@ -12,13 +12,13 @@
 	</head>
 	<body>
 		<header>
-			<h1><a href="/index.html">GCLI News</a></h1>
+			<h1><a href="../index.html">GCLI News</a></h1>
 			<nav class="sblg-nav">
 				<span class="prevnext ${sblg-prev-has}">
-					<a href="/${sblg-prev-base}.html">&lt;-newer</a>
+					<a href="${sblg-prev-stripbase}.html">&lt;-newer</a>
 				</span>
 				<span class="prevnext ${sblg-next-has}">
-					<a href="/${sblg-next-base}.html">older-&gt;</a>
+					<a href="${sblg-next-stripbase}.html">older-&gt;</a>
 				</span>
 			</nav>
 		</header>
@@ -37,10 +37,10 @@
 		</section>
 		<nav>
 			<span class="prevnext ${sblg-prev-has}">
-				<a href="/${sblg-prev-base}.html">&lt;-newer</a>
+				<a href="${sblg-prev-stripbase}.html">&lt;-newer</a>
 			</span>
 			<span class="prevnext ${sblg-next-has}">
-				<a href="/${sblg-next-base}.html">older-&gt;</a>
+				<a href="${sblg-next-stripbase}.html">older-&gt;</a>
 			</span>
 		</nav>
 		<footer>

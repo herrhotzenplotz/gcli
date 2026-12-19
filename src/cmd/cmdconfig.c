@@ -631,6 +631,10 @@ gcli_config_parse_args(struct gcli_ctx *ctx, int *argc, char ***argv)
 		  .has_arg = required_argument,
 		  .flag    = NULL,
 		  .val     = 'C' },
+		{ .name    = "help",
+		  .has_arg = no_argument,
+		  .flag    = NULL,
+		  .val     = 'h' },
 		{ .name    = "version",
 		  .has_arg = no_argument,
 		  .flag    = NULL,
@@ -648,7 +652,7 @@ gcli_config_parse_args(struct gcli_ctx *ctx, int *argc, char ***argv)
 	/* Start off by pre-populating the config structure */
 	readenv(cfg);
 
-	while ((ch = getopt_long(*argc, *argv, "+a:r:cqvt:VC:", options, NULL)) != -1) {
+	while ((ch = getopt_long(*argc, *argv, "+ha:r:cqvt:VC:", options, NULL)) != -1) {
 		switch (ch) {
 		case 'a': {
 			cfg->override_default_account = optarg;
@@ -691,6 +695,7 @@ gcli_config_parse_args(struct gcli_ctx *ctx, int *argc, char ***argv)
 			exit(EXIT_SUCCESS);
 		} break;
 		case 0: break;
+		case 'h':
 		case '?':
 		default:
 			return EXIT_FAILURE;

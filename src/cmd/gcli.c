@@ -308,11 +308,12 @@ install_aliases(void)
 
 	/* Search for aliases in the user config file */
 	entries = gcli_config_get_section_entries(g_clictx, "aliases");
-	if (!entries)
-		return;
+	if (entries) {
+		TAILQ_FOREACH(entry, entries, next)
+			add_subcommand_alias(entry->key, entry->value);
+	}
 
-	TAILQ_FOREACH(entry, entries, next)
-		add_subcommand_alias(entry->key, entry->value);
+	presort_subcommands();
 }
 
 static void
@@ -321,6 +322,8 @@ setup_subcommand_table(void)
 	subcommands = calloc(ARRAY_SIZE(default_subcommands), sizeof(*subcommands));
 	memcpy(subcommands, default_subcommands, sizeof(default_subcommands));
 	subcommands_size = ARRAY_SIZE(default_subcommands);
+
+	presort_subcommands();
 }
 
 int
@@ -340,6 +343,14 @@ main(int argc, char *argv[])
 	if (gcli_config_init_ctx(g_clictx) < 0)
 		errx(1, "gcli: error: failed to init context: %s", gcli_get_error(g_clictx));
 
+	/*
+	 * Initial setup consists of initialising the subcommand table.
+	 *
+	 * This avoids the usage call below to print an empty subcommands
+	 * list.
+	 */
+	setup_subcommand_table();
+
 	/* Parse first arguments, must be done here because the aliases are
 	 * read from the config file. However, the config file may be
 	 * changed using command line options. */
@@ -348,14 +359,8 @@ main(int argc, char *argv[])
 		return EXIT_FAILURE;
 	}
 
-	/* Initial setup */
-	setup_subcommand_table();
-
 	/* Install subcommand aliases into subcommand table */
 	install_aliases();
-
-	/* Sorts the subcommands array alphabatically */
-	presort_subcommands();
 
 	/* Make sure we have a subcommand */
 	if (argc == 0) {

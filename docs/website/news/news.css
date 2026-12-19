@@ -37,6 +37,12 @@ body > section				{ padding: 1rem 0;
 					  color: #888; }
 section > p q				{ display: inline-block;
 					  margin-bottom: 1em; }
+body > section > article > pre          { background-color: #444;
+                                          color: #eee;
+                                          padding: 5pt;
+                                          border-radius: 5pt;
+                                          overflow: scroll;
+                                        }
 img                                     { display: block;
                                           margin: auto;
                                           max-width: 100%;

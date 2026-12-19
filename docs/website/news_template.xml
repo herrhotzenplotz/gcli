@@ -29,7 +29,8 @@
 				Published by 
 				<span class="name">${sblg-author}</span>
 				on
-				<time datetime="${sblg-date}">${sblg-date}</time>
+				<time datetime="${sblg-date}">${sblg-date}</time>.
+				Written &amp; edited without AI.
 			</p>
 			<article data-sblg-article="1" data-sblg-permlink="0"></article>
 		</section>

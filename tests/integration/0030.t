@@ -5,8 +5,8 @@ Title: GitHub search for repositories
 ClientArgs: -t github repos gcli
 VerifyClientExitCode: 0
 VerifyClientOutput:
-  FORK  VISBLTY  DATE                  FULLNAME
-  no    public   2021-Oct-08 14:20:15  herrhotzenplotz/gcli
+  FORK  VISBLTY  CREATED               UPDATED               FULLNAME
+  no    public   2021-Oct-08 14:20:15  2026-Jul-25 07:12:51  herrhotzenplotz/gcli
 
 ServerResponseStatus: 200 OK
 ServerResponseBody:

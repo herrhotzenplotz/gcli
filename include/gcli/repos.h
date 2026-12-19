@@ -44,7 +44,8 @@ struct gcli_repo {
 	char *full_name;
 	char *name;
 	char *owner;
-	time_t date;
+	time_t created_at;
+	time_t updated_at;
 	char *visibility;
 	bool is_fork;
 };

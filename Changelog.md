@@ -26,6 +26,11 @@ This changelog does not follow semantic versioning.
   $ gcli pipelines -j 35120 start
   ```
 
+- The repository list in `gcli repos` now includes the date when
+  the repository was last updated.
+
+  Submitted-by: Dmitry Atamanov <https://github.com/data-man>
+
 ### Changed
 
 ### Removed

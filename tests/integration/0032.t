@@ -5,8 +5,8 @@ Title: GitHub list repositories of organisation
 ClientArgs: -t github repos -o herrhotzenplotz
 VerifyClientExitCode: 0
 VerifyClientOutput:
-  FORK  VISBLTY  DATE                  FULLNAME
-  no    public   2021-Oct-08 14:20:15  herrhotzenplotz/gcli
+  FORK  VISBLTY  CREATED               UPDATED               FULLNAME
+  no    public   2021-Oct-08 14:20:15  2026-Jul-25 07:12:51  herrhotzenplotz/gcli
 
 # first request: determine whether this is a user or an org
 VerifyRequestMethod: GET

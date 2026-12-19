@@ -75,7 +75,8 @@ gcli_print_repos(enum gcli_output_flags const flags,
 	struct gcli_tblcoldef cols[] = {
 		{ .name = "FORK",     .type = GCLI_TBLCOLTYPE_BOOL,   .flags = 0 },
 		{ .name = "VISBLTY",  .type = GCLI_TBLCOLTYPE_STRING, .flags = 0 },
-		{ .name = "DATE",     .type = GCLI_TBLCOLTYPE_TIME_T, .flags = 0 },
+		{ .name = "CREATED",  .type = GCLI_TBLCOLTYPE_TIME_T, .flags = 0 },
+		{ .name = "UPDATED",  .type = GCLI_TBLCOLTYPE_TIME_T, .flags = 0 },
 		{ .name = "FULLNAME", .type = GCLI_TBLCOLTYPE_STRING, .flags = 0 },
 	};
 
@@ -101,14 +102,16 @@ gcli_print_repos(enum gcli_output_flags const flags,
 			gcli_tbl_add_row(table,
 			                 list->repos[n-i-1].is_fork,
 			                 list->repos[n-i-1].visibility,
-			                 list->repos[n-i-1].date,
+			                 list->repos[n-i-1].created_at,
+			                 list->repos[n-i-1].updated_at,
 			                 list->repos[n-i-1].full_name);
 	} else {
 		for (size_t i = 0; i < n; ++i)
 			gcli_tbl_add_row(table,
 			                 list->repos[i].is_fork,
 			                 list->repos[i].visibility,
-			                 list->repos[i].date,
+			                 list->repos[i].created_at,
+			                 list->repos[i].updated_at,
 			                 list->repos[i].full_name);
 	}
 
@@ -126,7 +129,8 @@ gcli_repo_print(struct gcli_repo const *it)
 	gcli_dict_add(dict,           "FULL NAME",  0, 0, "%s", it->full_name);
 	gcli_dict_add(dict,           "NAME",       0, 0, "%s", it->name);
 	gcli_dict_add(dict,           "OWNER",      0, 0, "%s", it->owner);
-	gcli_dict_add_timestamp(dict, "DATE",       0, 0, it->date);
+	gcli_dict_add_timestamp(dict, "CREATED",    0, 0, it->created_at);
+	gcli_dict_add_timestamp(dict, "UPDATED",    0, 0, it->updated_at);
 	gcli_dict_add(dict,           "VISIBILITY", 0, 0, "%s", it->visibility);
 	gcli_dict_add(dict,           "IS FORK",    0, 0, "%s", gcli_bool_yesno(it->is_fork));
 

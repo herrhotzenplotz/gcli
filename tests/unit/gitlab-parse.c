@@ -301,7 +301,8 @@ DEFINE_TESTCASE(gitlab_simple_repo)
 	CHECK_STREQ(repo.full_name, "herrhotzenplotz/gcli");
 	CHECK_STREQ(repo.name, "gcli");
 	CHECK_STREQ(repo.owner, "herrhotzenplotz");
-	CHECK_EQ(repo.date, 1647968279);
+	CHECK_EQ(repo.created_at, 1647968279);
+	CHECK_EQ(repo.updated_at, 1693778825);
 	CHECK_STREQ(repo.visibility, "public");
 	CHECK(repo.is_fork == false);
 

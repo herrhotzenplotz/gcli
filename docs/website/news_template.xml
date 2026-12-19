@@ -6,13 +6,13 @@
 	<head>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="utf-8" />
-		<title>Herrhotzenplotz | ${sblg-titletext}</title>
+		<title>GCLI News | ${sblg-titletext}</title>
 		<link rel="stylesheet" href="news.css" />
 		<link rel="alternate" href="/gcli/atom.xml" type="application/atom+xml" title="Atom Feed" />
 	</head>
 	<body>
 		<header>
-			<h1><a href="/index.html">GCLI</a></h1>
+			<h1><a href="/index.html">GCLI News</a></h1>
 			<nav class="sblg-nav">
 				<span class="prevnext ${sblg-prev-has}">
 					<a href="/${sblg-prev-base}.html">&lt;-newer</a>

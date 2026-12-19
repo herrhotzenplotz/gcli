@@ -9,11 +9,14 @@ LOWDOWNOPT=             --html-no-escapehtml --html-no-skiphtml
 WWWDIR=                 /var/www/herrhotzenplotz.de/gcli
 
 .PHONY: all clean tutorial installwww
-all: index.html tutorial
+all: index.html atom.xml tutorial
 
 index.html $(PAGES:.md=.html): index.xml news_template.xml $(PAGES:.md=.xml) screenshot.png
 	$(SBLG) -s cmdline -t news_template.xml -L $(PAGES:.md=.xml)
 	$(SBLG) -s rcmdline -t index.xml -o $@ $(PAGES:.md=.xml)
+
+atom.xml: $(PAGES:.md=.xml) atom-template.xml
+	$(SBLG) -s cmdline -o $@ -a $(PAGES:.md=.xml)
 
 screenshot.png: ../screenshot.png
 	cp ../screenshot.png .

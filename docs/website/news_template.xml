@@ -8,6 +8,7 @@
 		<meta charset="utf-8" />
 		<title>Herrhotzenplotz | ${sblg-titletext}</title>
 		<link rel="stylesheet" href="news.css" />
+		<link rel="alternate" href="/gcli/atom.xml" type="application/atom+xml" title="Atom Feed" />
 	</head>
 	<body>
 		<header>

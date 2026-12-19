@@ -69,6 +69,9 @@
 						<a href="${sblg-base}.html">Read more-&gt;</a>
 					</nav>
 				</nav>
+				<span>
+					An Atom newsfeed is available <a href="atom.xml">here</a>.
+				</span>
 			</div>
 			<div>
 				<h3>Bug Reports and Development</h3>

@@ -8,7 +8,7 @@ aside: POSIX and locale handling, perhaps even locale mishandling
 What has changed with gcli 2.14.1
 =================================
 
-gcli 2.14.1 has been released earlier this week and fixes a few minor issues.
+gcli 2.14.1 has been released [earlier this week](https://lists.sr.ht/~herrhotzenplotz/gcli-announce/%3CayKnvzKvVOYcMPDB@triton.lab.herrhotzenplotz.de%3E) and fixes a few minor issues.
 
 However, these issues made gcli sort of unusable which is why I released a patched version.
 

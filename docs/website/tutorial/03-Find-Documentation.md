@@ -24,41 +24,42 @@ Run the following command:
     usage: gcli [options] subcommand
 
     OPTIONS:
-      -a account     Use the configured account instead of inferring it
-      -r remote      Infer account from the given git remote
-      -t type        Force the account type:
-                        - github (default: github.com)
-                        - gitlab (default: gitlab.com)
-                        - gitea (default: codeberg.org)
-      -c             Force colour and text formatting.
-      -q             Be quiet. (Not implemented yet)
-
-      -v             Be verbose.
+      -a account       Use the configured account instead of inferring it
+      -r remote        Infer account from the given git remote
+      -t type          Force the account type:
+                          - github (default: github.com)
+                          - gitlab (default: gitlab.com)
+                          - gitea (default: codeberg.org)
+                          - bugzilla (default: bugs.freebsd.org)
+      -c               Force colour and text formatting
+      --no-spinner     Disable the animated spinner
+      --no-markdown    Disable markdown rendering
+      -q               Be quiet. (Not implemented yet)
+      -v               Be verbose
+      -h | --help      Print this help
+      -V | --version   Print version and exit
 
     SUBCOMMANDS:
-      ci             Github CI status info
-      comment        Comment under issues and PRs
-      config         Configure forges
-      forks          Create, delete and list repository forks
-      gists          Create, fetch and list Github Gists
-      issues         Manage issues
-      labels         Manage issue and PR labels
-      milestones     Milestone handling
-      pipelines      Gitlab CI management
-      pulls          Create, view and manage PRs
-      releases       Manage releases of repositories
-      repos          Remote Repository management
-      snippets       Fetch and list Gitlab snippets
-      status         General user status and notifications
-      api            Fetch plain JSON info from an API (for debugging purposes)
-      version        Print version
+      api              Fetch plain JSON info from an API (for debugging purposes)
+      attachments      Bugzilla Attachments management
+      comment          Comment under issues and PRs
+      config           Configure forges
+      forks            Create, delete and list repository forks
+      gists            Create, fetch and list GitHub Gists
+      issues           Manage issues
+      labels           Manage issue and PR labels
+      milestones       Milestone handling
+      pipelines        GitLab CI management
+      pulls            Create, view and manage PRs
+      releases         Manage releases of repositories
+      repos            Remote Repository management
+      snippets         Fetch and list GitLab snippets
+      status           General user status and notifications
+      version          Print version
 
-    gcli 1.2.0 (amd64-unknown-freebsd13.2)
-    Using libcurl/8.1.2 OpenSSL/1.1.1t zlib/1.2.13 libpsl/0.21.2 (+libidn2/2.3.4) libssh2/1.11.0 nghttp2/1.53.0
-    Using vendored pdjson library
-    Report bugs at https://gitlab.com/herrhotzenplotz/gcli/.
-    Copyright 2021, 2022, 2023 Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
-
+    gcli 2.14.1 (amd64-unknown-freebsd15.2)
+    Copyright Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
+    $
 
 This gives you an overview over all the available subcommands. Each
 subcommand in turn allows you to get its usage by supplying the

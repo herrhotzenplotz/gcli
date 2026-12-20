@@ -39,21 +39,21 @@ For this purpose go to
 [https://herrhotzenplotz.de/gcli/releases](https://herrhotzenplotz.de/gcli/releases)
 and choose the latest release. Then download one of the tarballs.
 
-For version 1.1.0 this would be:
+For version 2.14.1 this would be:
 
-https://herrhotzenplotz.de/gcli/releases/gcli-1.1.0/gcli-1.1.0.tar.xz
+https://herrhotzenplotz.de/gcli/releases/gcli-2.14.1/gcli-2.14.1.tar.xz
 
 Now that you have a link, you can download it, extract it, compile the
 code and install it:
 
     $ mkdir ~/build
     $ cd ~/build
-    $ curl -4LO https://herrhotzenplotz.de/gcli/releases/gcli-1.1.0/gcli-1.1.0.tar.xz
+    $ curl -4LO https://herrhotzenplotz.de/gcli/releases/gcli-2.14.1/gcli-2.14.1.tar.xz
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                      Dload  Upload   Total   Spent    Left  Speed
     100  342k  100  342k    0     0  2739k      0 --:--:-- --:--:-- --:--:-- 2736k
     $ ls
-    gcli-1.1.0.tar.xz
+    gcli-2.14.1.tar.xz
     $
 
 Install the dependencies for building gcli:
@@ -68,8 +68,8 @@ or on MSYS2:
 
 Extract the tarball:
 
-    $ tar xf gcli-1.1.0.tar.xz
-    $ cd gcli-1.1.0
+    $ tar xf gcli-2.14.1.tar.xz
+    $ cd gcli-2.14.1
 
 Configure, build and install gcli:
 
@@ -85,11 +85,15 @@ Check that the shell finds gcli:
     /usr/local/bin/gcli
     $
     $ gcli version
-    gcli 1.1.0 (amd64-unknown-freebsd13.2)
-    Using libcurl/8.1.2 OpenSSL/1.1.1t zlib/1.2.13 libpsl/0.21.2 (+libidn2/2.3.4) libssh2/1.11.0 nghttp2/1.53.0
+    gcli 2.14.1 (amd64-unknown-freebsd15.2)
+    Using libcurl/8.24.0 OpenSSL/3.5.9 zlib/1.4 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.3 libssh2/1.11.1 nghttp2/1.70.0 mit-krb5/1.22.3
     Using vendored pdjson library
-    Report bugs at https://gitlab.com/herrhotzenplotz/gcli/.
-    Copyright 2021, 2022, 2023 Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
+    Using libedit version 2.11
+    Using liblowdown
+
+    Project website: https://sr.ht/~herrhotzenplotz/gcli
+    Bug reports: https://lists.sr.ht/~herrhotzenplotz/gcli-discuss
+    Copyright Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
     $
 
 ### Advanced Windows Environment Setup

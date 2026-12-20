@@ -28,13 +28,16 @@ To see a list of issues, we can run:
     $
 
 ## Invoke gcli
+
 Let's create a bug report where we complain about things not working:
 
-    $ gcli -t github issues create -o herrhotzenplotz -r ghcli-playground \
-        "Bug: Doesn't work on my machine"
+    $ gcli -t github issues create -o herrhotzenplotz -r ghcli-playground
 
-The message "Bug: doesn't work on my machine" is the title of the
-issue.
+gcli now asks you for a title for the issue:
+
+    Title: Bug: doesn't work on my machine
+
+Hit enter when done.
 
 ## Original Post
 
@@ -66,3 +69,14 @@ back and finally submit the issue. Type 'y' and hit enter.
 
 You can check back if the issue was created and also view details
 about it as you learned earlier.
+
+## Non-interactive mode
+
+There are ways to make gcli submit issues entirely non-interactive, e.g.
+
+    $ gcli -t github issues create \
+    >   -o herrhotzenplotz -r ghcli-playground \
+    >   -T template.md -y "Test issue"
+
+would submit an issue with "Test issue" as the title and the contents
+of `template.md` as the body.

@@ -51,9 +51,9 @@ https://herrhotzenplotz.de/gcli/releases
 .UE
 and choose the latest release. Then download one of the tarballs.
 .PP
-For version 1.1.0 this would be:
+For version 2.14.1 this would be:
 .PP
-.UR https://herrhotzenplotz.de/gcli/releases/gcli-1.1.0/gcli-1.1.0.tar.xz
+.UR https://herrhotzenplotz.de/gcli/releases/gcli-2.14.1/gcli-2.14.1.tar.xz
 .UE
 .PP
 Now that you have a link, you can download it, extract it, compile the
@@ -62,12 +62,12 @@ code and install it:
 .EX
 $ mkdir \(ti/build
 $ cd \(ti/build
-$ curl -4LO https://herrhotzenplotz.de/gcli/releases/gcli-1.1.0/gcli-1.1.0.tar.xz
+$ curl -4LO https://herrhotzenplotz.de/gcli/releases/gcli-2.14.1/gcli-2.14.1.tar.xz
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  342k  100  342k    0     0  2739k      0 --:--:-- --:--:-- --:--:-- 2736k
 $ ls
-gcli-1.1.0.tar.xz
+gcli-2.14.1.tar.xz
 $
 .EE
 .PP
@@ -88,8 +88,8 @@ $ pacman -S libcurl-devel pkgconf
 Extract the tarball:
 .LP
 .EX
-$ tar xf gcli-1.1.0.tar.xz
-$ cd gcli-1.1.0
+$ tar xf gcli-2.14.1.tar.xz
+$ cd gcli-2.14.1
 .EE
 .PP
 Configure, build and install gcli:
@@ -109,11 +109,15 @@ $ which gcli
 /usr/local/bin/gcli
 $
 $ gcli version
-gcli 1.1.0 (amd64-unknown-freebsd13.2)
-Using libcurl/8.1.2 OpenSSL/1.1.1t zlib/1.2.13 libpsl/0.21.2 (+libidn2/2.3.4) libssh2/1.11.0 nghttp2/1.53.0
+gcli 2.14.1 (amd64-unknown-freebsd15.2)
+Using libcurl/8.24.0 OpenSSL/3.5.9 zlib/1.4 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.3 libssh2/1.11.1 nghttp2/1.70.0 mit-krb5/1.22.3
 Using vendored pdjson library
-Report bugs at https://gitlab.com/herrhotzenplotz/gcli/.
-Copyright 2021, 2022, 2023 Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
+Using libedit version 2.11
+Using liblowdown
+
+Project website: https://sr.ht/\(tiherrhotzenplotz/gcli
+Bug reports: https://lists.sr.ht/\(tiherrhotzenplotz/gcli-discuss
+Copyright Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
 $
 .EE
 .SS
@@ -320,40 +324,42 @@ $ gcli --help
 usage: gcli [options] subcommand
 
 OPTIONS:
-  -a account     Use the configured account instead of inferring it
-  -r remote      Infer account from the given git remote
-  -t type        Force the account type:
-                    - github (default: github.com)
-                    - gitlab (default: gitlab.com)
-                    - gitea (default: codeberg.org)
-  -c             Force colour and text formatting.
-  -q             Be quiet. (Not implemented yet)
-
-  -v             Be verbose.
+  -a account       Use the configured account instead of inferring it
+  -r remote        Infer account from the given git remote
+  -t type          Force the account type:
+                      - github (default: github.com)
+                      - gitlab (default: gitlab.com)
+                      - gitea (default: codeberg.org)
+                      - bugzilla (default: bugs.freebsd.org)
+  -c               Force colour and text formatting
+  --no-spinner     Disable the animated spinner
+  --no-markdown    Disable markdown rendering
+  -q               Be quiet. (Not implemented yet)
+  -v               Be verbose
+  -h | --help      Print this help
+  -V | --version   Print version and exit
 
 SUBCOMMANDS:
-  ci             Github CI status info
-  comment        Comment under issues and PRs
-  config         Configure forges
-  forks          Create, delete and list repository forks
-  gists          Create, fetch and list Github Gists
-  issues         Manage issues
-  labels         Manage issue and PR labels
-  milestones     Milestone handling
-  pipelines      Gitlab CI management
-  pulls          Create, view and manage PRs
-  releases       Manage releases of repositories
-  repos          Remote Repository management
-  snippets       Fetch and list Gitlab snippets
-  status         General user status and notifications
-  api            Fetch plain JSON info from an API (for debugging purposes)
-  version        Print version
+  api              Fetch plain JSON info from an API (for debugging purposes)
+  attachments      Bugzilla Attachments management
+  comment          Comment under issues and PRs
+  config           Configure forges
+  forks            Create, delete and list repository forks
+  gists            Create, fetch and list GitHub Gists
+  issues           Manage issues
+  labels           Manage issue and PR labels
+  milestones       Milestone handling
+  pipelines        GitLab CI management
+  pulls            Create, view and manage PRs
+  releases         Manage releases of repositories
+  repos            Remote Repository management
+  snippets         Fetch and list GitLab snippets
+  status           General user status and notifications
+  version          Print version
 
-gcli 1.2.0 (amd64-unknown-freebsd13.2)
-Using libcurl/8.1.2 OpenSSL/1.1.1t zlib/1.2.13 libpsl/0.21.2 (+libidn2/2.3.4) libssh2/1.11.0 nghttp2/1.53.0
-Using vendored pdjson library
-Report bugs at https://gitlab.com/herrhotzenplotz/gcli/.
-Copyright 2021, 2022, 2023 Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
+gcli 2.14.1 (amd64-unknown-freebsd15.2)
+Copyright Nico Sonack <nsonack@herrhotzenplotz.de> and contributors.
+$
 .EE
 .PP
 This gives you an overview over all the available subcommands. Each
@@ -484,12 +490,16 @@ Invoke gcli
 Let\(cqs create a bug report where we complain about things not working:
 .LP
 .EX
-$ gcli -t github issues create -o herrhotzenplotz -r ghcli-playground \e
-    \(dqBug: Doesn't work on my machine\(dq
+$ gcli -t github issues create -o herrhotzenplotz -r ghcli-playground
 .EE
 .PP
-The message \(lqBug: doesn\(cqt work on my machine\(rq is the title of the
-issue.
+gcli now asks you for a title for the issue:
+.LP
+.EX
+Title: Bug: doesn't work on my machine
+.EE
+.PP
+Hit enter when done.
 .SS
 Original Post
 .LP
@@ -523,6 +533,19 @@ back and finally submit the issue. Type \(oqy\(cq and hit enter.
 .PP
 You can check back if the issue was created and also view details
 about it as you learned earlier.
+.SS
+Non-interactive mode
+.LP
+There are ways to make gcli submit issues entirely non-interactive, e.g.
+.LP
+.EX
+$ gcli -t github issues create \e
+>   -o herrhotzenplotz -r ghcli-playground \e
+>   -T template.md -y \(dqTest issue\(dq
+.EE
+.PP
+would submit an issue with \(lqTest issue\(rq as the title and the contents
+of \f(CRtemplate.md\fR as the body.
 .SH Commenting
 .LP
 Discussions on GitHub and the like are done through comments. You can
@@ -765,6 +788,10 @@ Click the \f(CRAdd new token\fR button
 .sp -0.25v
 .IP "5." 3
 Choose some reasonable values
+.if n \
+.sp -1
+.if t \
+.sp -0.25v
 .RS
 .IP "\(bu" 3
 The token name can be your hostname e.g. \f(CRgcli $(hostname)\fR

@@ -254,7 +254,7 @@ github_pull_get_patch(struct gcli_ctx *ctx, FILE *stream,
 	if (rc < 0)
 		return rc;
 
-	rc = gcli_curl(ctx, stream, url, "Accept: application/vnd.github.v3.patch");
+	rc = gcli_curl(ctx, stream, url, "application/vnd.github.v3.patch");
 
 	gcli_clear_ptr(&url);
 
@@ -278,7 +278,7 @@ github_print_get_patch(struct gcli_ctx *ctx, FILE *stream, char const *owner,
 		gcli_get_apibase(ctx),
 		e_owner, e_repo, pr_number);
 
-	rc = gcli_curl(ctx, stream, url, "Accept: application/vnd.github.v3.patch");
+	rc = gcli_curl(ctx, stream, url, "application/vnd.github.v3.patch");
 
 	gcli_clear_ptr(&e_owner);
 	gcli_clear_ptr(&e_repo);
@@ -298,7 +298,7 @@ github_pull_get_diff(struct gcli_ctx *ctx, FILE *stream,
 	if (rc < 0)
 		return rc;
 
-	rc = gcli_curl(ctx, stream, url, "Accept: application/vnd.github.v3.diff");
+	rc = gcli_curl(ctx, stream, url, "application/vnd.github.v3.diff");
 
 	gcli_clear_ptr(&url);
 

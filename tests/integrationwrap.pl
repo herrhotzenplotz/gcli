@@ -127,8 +127,10 @@ my @server_verify = (
 	'VerifyRequestMethod',
 	'VerifyRequestPath',
 	'VerifyRequestVersion',
-	'VerifyRequestHeaders',
 	'VerifyRequestBody',
+	'VerifyRequestHeader[Accept]',
+	'VerifyRequestHeader[User-Agent]',
+	'VerifyRequestHeader[Host]',
 );
 
 for (my $i = 0; $i < scalar @responses; ++$i) {

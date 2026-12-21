@@ -212,12 +212,13 @@ sub get_request {
 	my ($method, $path, $version) = split ' ', <$f>;
 
 	# Parse headers
-	my @headers = ();
+	my %result = ();
 	while (my $ln = <$f>) {
 		last if ($ln eq "\r\n" or $ln eq "\n");
 
 		my ($k, $v) = split ": ", $ln;
-		push(@headers, { $k => $v });
+		$v =~ s/^\s+|\s+$//g;
+		$result{"VerifyRequestHeader[" . $k ."]"} = $v;
 	}
 
 	# And the body
@@ -226,13 +227,12 @@ sub get_request {
 		$body = $body . $ln;
 	}
 
-	return bless {
-		VerifyRequestMethod => $method,
-		VerifyRequestPath => $path,
-		VerifyRequestVersion => $version,
-		VerifyRequestHeaders => \@headers,
-		VerifyRequestBody => $body,
-	};
+	$result{VerifyRequestMethod} = $method;
+	$result{VerifyRequestPath} = $path;
+	$result{VerifyRequestVersion} = $version;
+	$result{VerifyRequestBody} = $body;
+
+	return bless (\%result);
 }
 
 1;

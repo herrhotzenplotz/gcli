@@ -225,7 +225,7 @@ gcli_curl_test_success(struct gcli_ctx *ctx, char const *url)
  * content_type may be NULL. */
 int
 gcli_curl(struct gcli_ctx *ctx, FILE *stream, char const *url,
-          char const *content_type)
+          char const *accept_type)
 {
 	struct gcli_fetch_buffer buffer = {0};
 	int rc = 0;
@@ -233,7 +233,7 @@ gcli_curl(struct gcli_ctx *ctx, FILE *stream, char const *url,
 	struct gcli_fetch_ex_args args = {
 		.method = "GET",
 		.url = url,
-		.content_type = content_type,
+		.accept_type = accept_type,
 		.buffer = &buffer,
 	};
 

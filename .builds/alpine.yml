@@ -15,13 +15,17 @@ packages:
 sources:
   - https://git.sr.ht/~herrhotzenplotz/gcli
 tasks:
-  - configure: |
-      mkdir -p gcli/build
-      cd gcli/build
+  - debug_build: |
+      mkdir -p gcli/build-debug
+      cd gcli/build-debug
       ../configure --debug
-  - build: |
-      make -C gcli/build -j 4
-  - check: |
-      make -C gcli/build -j 4 check-valgrind
-  - distcheck: |
-      make -C gcli/build -j 4 distcheck
+      make -j 4
+      make -j 4 check-valgrind
+      make -j 4 distcheck
+  - release_build: |
+      mkdir -p gcli/build-release
+      cd gcli/build-release
+      ../configure --release
+      make -j 4
+      make -j 4 check-valgrind
+      make -j 4 distcheck

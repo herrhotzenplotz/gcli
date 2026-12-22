@@ -20,13 +20,14 @@ tasks:
       make -j 4
       make -j 4 check-valgrind
       make -j 4 distcheck
+      make clean
   - release_build: |
-      mkdir build_release
-      cd build_release
-      ../gcli/configure --release
+      cd gcli
+      ./configure --release
       make -j 4
       make -j 4 check-valgrind
       make -j 4 distcheck
+      make clean
   - copyright: |
       cd gcli
       tools/check-copyright

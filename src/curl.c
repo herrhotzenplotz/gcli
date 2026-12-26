@@ -306,12 +306,12 @@ parse_link_header(char *_header)
 int
 gcli_fetch_ex(struct gcli_ctx *ctx, struct gcli_fetch_ex_args *args)
 {
-	CURLcode ret;
-	struct curl_slist *headers;
-	struct gcli_fetch_buffer tmpbuf = {0}; /* used for error codes when out is NULL */
-	struct gcli_fetch_buffer *buf = NULL;
 	char *link_header = NULL, *tmp = NULL;
+	CURLcode ret;
 	int rc = 0;
+	struct curl_slist *headers;
+	struct gcli_fetch_buffer *buf = NULL;
+	struct gcli_fetch_buffer tmpbuf = {0}; /* used for error codes when out is NULL */
 
 	if ((rc = gcli_curl_ensure(ctx)) < 0)
 		return rc;
@@ -322,13 +322,18 @@ gcli_fetch_ex(struct gcli_ctx *ctx, struct gcli_fetch_ex_args *args)
 		fprintf(stderr, "info: cURL request %s %s...\n",
 		        args->method, args->url);
 
+	/* Accept-Header */
 	headers = NULL;
-	if (args->accept_type) {
+	if (args->accept_type)
 		tmp = gcli_asprintf("Accept: %s", args->accept_type);
-		headers = curl_slist_append(headers, tmp);
-		gcli_clear_ptr(&tmp);
-	}
+	else
+		tmp = gcli_asprintf("Accept: %s",
+		                    gcli_default_accept_header(ctx));
 
+	headers = curl_slist_append(headers, tmp);
+	gcli_clear_ptr(&tmp);
+
+	/* Content-Type-Header */
 	if (args->content_type) {
 		tmp = gcli_asprintf("Content-Type: %s", args->content_type);
 		headers = curl_slist_append(headers, tmp);
@@ -426,7 +431,6 @@ gcli_fetch_with_method(
 		.method = method,
 		.url = url,
 		.payload = data,
-		.accept_type = "application/vnd.github.v3+json",
 		.content_type = "application/json",
 		.pagination_next = pagination_next,
 		.buffer = out,
@@ -449,7 +453,8 @@ gcli_post_upload(struct gcli_ctx *ctx, char const *url, char const *content_type
 	CURLcode ret;
 	struct curl_slist *headers;
 	int rc = 0;
-	char *auth_header, *contenttype_header, *contentsize_header;
+	char *auth_header, *contenttype_header, *contentsize_header,
+	     *accept_header;
 
 	if ((rc = gcli_curl_ensure(ctx)) < 0)
 		return rc;
@@ -463,10 +468,15 @@ gcli_post_upload(struct gcli_ctx *ctx, char const *url, char const *content_type
 	if (gcli_be_verbose(ctx))
 		fprintf(stderr, "info: cURL upload POST %s...\n", url);
 
+	/*
+	 * Build headers
+	 */
 	headers = NULL;
-	headers = curl_slist_append(
-		headers,
-		"Accept: application/vnd.github.v3+json");
+
+	accept_header = gcli_asprintf("Accept: %s",
+	                              gcli_default_accept_header(ctx));
+	headers = curl_slist_append(headers, accept_header);
+	gcli_clear_ptr(&accept_header);
 
 	if (auth_header)
 		headers = curl_slist_append(headers, auth_header);

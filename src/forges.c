@@ -186,6 +186,7 @@ github_forge_descriptor =
 	.get_api_error_string      = github_api_error_string,
 	.make_authheader           = github_make_authheader,
 	.user_object_key           = "login",
+	.default_accept_header     = "application/vnd.github.v3+json",
 
 	/* Quirks */
 	.milestone_quirks          = GCLI_MILESTONE_QUIRKS_EXPIRED
@@ -301,6 +302,7 @@ gitlab_forge_descriptor =
 	.get_api_error_string      = gitlab_api_error_string,
 	.make_authheader           = gitlab_make_authheader,
 	.user_object_key           = "username",
+	.default_accept_header     = "application/json",
 
 	/* Quirks */
 	.milestone_quirks          = GCLI_MILESTONE_QUIRKS_NISSUES,
@@ -402,6 +404,7 @@ gitea_forge_descriptor =
 	.make_authheader           = gitea_make_authheader,
 	.get_api_error_string      = github_api_error_string,    /* hack! */
 	.user_object_key           = "username",
+	.default_accept_header     = "application/json",
 
 	/* Quirks */
 	.milestone_quirks          = GCLI_MILESTONE_QUIRKS_EXPIRED
@@ -438,6 +441,7 @@ bugzilla_forge_descriptor =
 	.make_authheader           = bugzilla_make_authheader,
 	.get_api_error_string      = bugzilla_api_error_string,
 	.user_object_key           = "---dummy---",
+	.default_accept_header     = "application/json",
 };
 
 struct gcli_forge_descriptor const *

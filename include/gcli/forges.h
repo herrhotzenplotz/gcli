@@ -670,6 +670,11 @@ struct gcli_forge_descriptor {
 	 * A key in the user json object sent by the API that represents
 	 * the user name */
 	char const *user_object_key;
+
+	/**
+	 * The default content of the Accept: header when making
+	 * REST requests. */
+	char const *default_accept_header;
 };
 
 struct gcli_forge_descriptor const *gcli_forge(struct gcli_ctx *ctx);
@@ -690,5 +695,11 @@ struct gcli_forge_descriptor const *gcli_forge(struct gcli_ctx *ctx);
 		}                                                                       \
 	} while (0)
 
+static inline char const *
+gcli_default_accept_header(struct gcli_ctx *ctx)
+{
+	struct gcli_forge_descriptor const *forge = gcli_forge(ctx);
+	return forge->default_accept_header;
+}
 
 #endif /* FORGES_H */

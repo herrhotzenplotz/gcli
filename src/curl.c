@@ -83,12 +83,8 @@ gcli_curl_ensure(struct gcli_ctx *ctx)
 		    return gcli_error(ctx, "failed to initialise curl context");
 	}
 
-	if (!ctx->curl_useragent) {
-		curl_version_info_data const *ver;
-
-		ver = curl_version_info(CURLVERSION_NOW);
-		ctx->curl_useragent = gcli_asprintf("curl/%s", ver->version);
-	}
+	if (!ctx->curl_useragent)
+		ctx->curl_useragent = gcli_asprintf("gcli/%s", PACKAGE_VERSION);
 
 	return 0;
 }

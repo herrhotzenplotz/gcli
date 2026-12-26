@@ -33,6 +33,16 @@ This changelog does not follow semantic versioning.
 
 ### Changed
 
+- gcli now uses `gcli/<version>` as the User-Agent when making API
+  requests.
+
+  Previously gcli used the User-Agent of libcurl.
+
+- When making API requests, gcli determines the value of the
+  `Accept`-header per forge and request. Previously gcli defaulted
+  to a value that was GitHub-specific. This didn't cause any issues
+  but it was incorrect.
+
 ### Removed
 
 ## 2.14.0 (01-Nov-2026)
